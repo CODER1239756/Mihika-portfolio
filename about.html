@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Mihika Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .about-hero { display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;padding:80px 0 60px; }
+    .img-main { width:100%;height:560px;object-fit:cover;object-position:top;border-radius:200px 200px 40px 40px;display:block;border:1px solid var(--border); }
+    .img-accent { position:absolute;bottom:-24px;right:-24px;width:200px;height:240px;object-fit:cover;object-position:top;border-radius:20px;border:4px solid var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.6); }
+    .facts-row { display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border); }
+    .facts-label { font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted); }
+    .facts-value { font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream); }
+    .bday-card { background:linear-gradient(135deg,var(--card),rgba(201,168,76,.06));border:1px solid var(--gold-dim);border-radius:var(--radius-lg);padding:36px;display:flex;align-items:center;gap:24px;margin:40px 0; }
+    .bday-num { font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:300;color:var(--gold);line-height:1; }
+    @media(max-width:900px){ .about-hero{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+  <nav>
+    <a href="../index.html" class="nav-logo">M<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="reading.html">Reading</a></li>
+      <li><a href="cooking.html">Cooking</a></li>
+      <li><a href="shankar.html">💌 Shankar</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <span class="nav-munchkin">Ms. Munchkin</span>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <div class="about-hero">
+
+        <!-- PHOTO STACK -->
+        <div class="reveal" style="position:relative;">
+          <!-- SWAP: replace div.photo-placeholder with <img class="img-main" src="../images/photo.jpg"/> -->
+          <div class="photo-placeholder" style="height:560px;border-radius:200px 200px 40px 40px;border:1px solid var(--border);">
+            <span class="ph-icon">📸</span><span class="ph-text">Main portrait photo</span>
+          </div>
+          <!-- SWAP: replace with <img class="img-accent" src="../images/photo2.jpg"/> -->
+          <div class="photo-placeholder img-accent" style="display:flex;align-items:center;justify-content:center;border:4px solid var(--bg);">
+            <span style="font-size:1.2rem;opacity:.4;">📸</span>
+          </div>
+        </div>
+
+        <!-- TEXT -->
+        <div>
+          <div class="eyebrow reveal">About Mihika</div>
+          <h1 class="display-title reveal delay-1">More than just adorable —<br/><em>she's everything.</em></h1>
+          <div class="divider reveal delay-2"></div>
+          <p class="body-text reveal delay-2" style="max-width:100%;">Meet Mihika Garani — known to those lucky enough to know her well as Ms. Munchkin. She's one of those rare people who makes the world feel softer just by existing in it. Thoughtful, warm, consistently genuine — she's the kind of person you feel lucky to know.</p>
+          <p class="body-text reveal delay-3" style="max-width:100%;margin-top:14px;">She finds joy in pages and recipes and, apparently, a very specific person named Shankar Parab. Whatever she does, she does it fully — no half measures, no pretending.</p>
+
+          <div class="bday-card reveal delay-3">
+            <span style="font-size:3rem;">🎂</span>
+            <div>
+              <div class="bday-num">January 10</div>
+              <div style="font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Birthday · The world got considerably better on this day</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="trait-row reveal delay-1"><span class="trait-icon">💛</span><div><div class="trait-name">Kind</div><div class="trait-desc">Genuine, unprompted kindness that doesn't run out.</div></div></div>
+            <div class="trait-row reveal delay-2"><span class="trait-icon">📚</span><div><div class="trait-name">Thoughtful</div><div class="trait-desc">She thinks deeply — about books, people, and everything in between.</div></div></div>
+            <div class="trait-row reveal delay-3"><span class="trait-icon">🍳</span><div><div class="trait-name">Creative</div><div class="trait-desc">Whether it's a recipe or a conversation, she makes it memorable.</div></div></div>
+            <div class="trait-row reveal delay-4"><span class="trait-icon">🔒</span><div><div class="trait-name">Loyal</div><div class="trait-desc">When she's your person, she is really your person.</div></div></div>
+            <div class="trait-row reveal delay-5"><span class="trait-icon">✨</span><div><div class="trait-name">Genuinely Herself</div><div class="trait-desc">No performance, no pretence. Just Mihika, always.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin:40px 0 60px;">
+        <div class="quote-block">
+          <p class="quote-text">"She reads the world the same way she reads her books — slowly, carefully, looking for the parts that make her feel something."</p>
+          <p class="quote-attr">— Written for Mihika Garani</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;padding-bottom:80px;">
+        <div class="reveal">
+          <div class="eyebrow">Her Story</div>
+          <h2 class="section-title" style="margin-bottom:36px;">Chapters of <em>Mihika</em></h2>
+          <div class="timeline">
+            <div class="timeline-item"><div class="tl-year">January 10</div><div class="tl-title">The World Got Lucky</div><div class="tl-sub">Born on a winter day, bringing all the warmth with her.</div></div>
+            <div class="timeline-item"><div class="tl-year">Early Years</div><div class="tl-title">First Book, First Love</div><div class="tl-sub">Opened a book and never really came back out.</div></div>
+            <div class="timeline-item"><div class="tl-year">Kitchen</div><div class="tl-title">Discovered Cooking</div><div class="tl-sub">Turned the kitchen into her favourite stage.</div></div>
+            <div class="timeline-item"><div class="tl-year">A Certain Moment</div><div class="tl-title">Met Shankar Parab</div><div class="tl-sub">And everything felt a little more right after that.</div></div>
+            <div class="timeline-item"><div class="tl-year">Right Now</div><div class="tl-title">Still Becoming</div><div class="tl-sub">Ms. Munchkin, in full bloom. The best chapters ahead.</div></div>
+          </div>
+        </div>
+
+        <div class="reveal delay-2">
+          <div class="eyebrow">Quick Facts</div>
+          <h2 class="section-title" style="margin-bottom:36px;">Mihika <em>at a glance</em></h2>
+          <div>
+            <div class="facts-row"><span class="facts-label">Nickname</span><span class="facts-value" style="color:var(--gold);font-style:italic;">Ms. Munchkin 🌸</span></div>
+            <div class="facts-row"><span class="facts-label">Birthday</span><span class="facts-value" style="color:var(--yellow);">January 10 🎂</span></div>
+            <div class="facts-row"><span class="facts-label">Passion #1</span><span class="facts-value" style="color:var(--blue);">Reading 📚</span></div>
+            <div class="facts-row"><span class="facts-label">Passion #2</span><span class="facts-value" style="color:var(--red);">Cooking 🍳</span></div>
+            <div class="facts-row"><span class="facts-label">Special Person</span><span class="facts-value" style="color:var(--gold);">Shankar Parab 💌</span></div>
+            <div class="facts-row" style="border-bottom:none;"><span class="facts-label">Vibe</span><span class="facts-value" style="font-style:italic;color:var(--green);">Perfectly, wonderfully her ✨</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Mihika <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <span class="nav-munchkin" style="font-size:1.1rem;">Ms. Munchkin 🌸</span>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect — Mihika Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .connect-layout { display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;padding:80px 0; }
+    .connect-img { border-radius:200px 40px 200px 40px;overflow:hidden;height:580px;border:1px solid var(--border);box-shadow:0 30px 70px rgba(0,0,0,.6); }
+    .connect-img img,.connect-img .photo-placeholder { width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit; }
+    .social-card:hover.ig-card { border-color:var(--red-bd); }
+    .social-card:hover.bday-card { border-color:var(--yellow-bd); }
+    .social-card:hover.vibe-card { border-color:var(--green-bd); }
+    .s-name { font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream); }
+    .s-handle { font-size:.8rem;color:var(--muted);margin-top:2px; }
+    .s-arrow { margin-left:auto;color:var(--muted);font-size:1.2rem;transition:transform .3s,color .3s; }
+    .social-card:hover .s-arrow { transform:translateX(4px);color:var(--cream); }
+    .final-msg { text-align:center;padding:80px 20px;position:relative; }
+    .final-msg::before { content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent); }
+    @media(max-width:900px){ .connect-layout{grid-template-columns:1fr;gap:40px;} .connect-img{height:380px;} }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+  <nav>
+    <a href="../index.html" class="nav-logo">M<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reading.html">Reading</a></li>
+      <li><a href="cooking.html">Cooking</a></li>
+      <li><a href="shankar.html">💌 Shankar</a></li>
+      <li><a href="connect.html" class="active">Connect</a></li>
+    </ul>
+    <span class="nav-munchkin">Ms. Munchkin</span>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <div class="connect-layout">
+        <div class="connect-img reveal">
+          <!-- SWAP: <img src="../images/connect-photo.jpg"/> -->
+          <div class="photo-placeholder">
+            <span class="ph-icon">📸</span><span class="ph-text">Connect photo</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow reveal">Connect</div>
+          <h1 class="display-title reveal delay-1">Say hello to<br/><em>Mihika</em>.</h1>
+          <div class="divider reveal delay-2"></div>
+          <p class="body-text reveal delay-2">She's the warmest person you'll encounter. Find her online, or just let her know you stopped by this little corner of the internet built for her.</p>
+
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px;">
+            <div class="social-card ig-card reveal delay-2" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;display:flex;align-items:center;gap:20px;">
+              <div style="width:48px;height:48px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border);">📱</div>
+              <div>
+                <div class="s-name">Instagram</div>
+                <div class="s-handle">Add her handle here once you know it</div>
+              </div>
+              <span class="s-arrow">↗</span>
+            </div>
+
+            <div class="social-card bday-card reveal delay-3" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;display:flex;align-items:center;gap:20px;">
+              <div style="width:48px;height:48px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border);">🎂</div>
+              <div>
+                <div class="s-name">Birthday</div>
+                <div class="s-handle">January 10 — mark the calendar, don't miss it</div>
+              </div>
+              <span class="s-arrow" style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);">Every year</span>
+            </div>
+
+            <div class="social-card vibe-card reveal delay-4" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;display:flex;align-items:center;gap:20px;">
+              <div style="width:48px;height:48px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border);">📚</div>
+              <div>
+                <div class="s-name">Find her in</div>
+                <div class="s-handle">A bookstore, her kitchen, or wherever Shankar is</div>
+              </div>
+              <span class="s-arrow" style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);">Always</span>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div style="margin-top:36px;padding:28px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);" class="reveal delay-5">
+            <div style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">In a few words</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <span class="tag tag-yellow">Kind ✨</span>
+              <span class="tag tag-red">Sweet 🌸</span>
+              <span class="tag tag-blue">Loyal 🔒</span>
+              <span class="tag tag-green">Loving ❤️</span>
+              <span class="tag tag-gold">Creative 💫</span>
+              <span class="tag tag-red">Bibliophile 📚</span>
+              <span class="tag tag-blue">Home Chef 🍳</span>
+              <span class="tag tag-yellow">Ms. Munchkin 🌸</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shimmer-bar" style="margin:0 0 80px;"></div>
+
+      <div class="final-msg reveal">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:var(--cream);line-height:1.1;">
+          The world is better<br/>with <em style="font-style:italic;color:var(--gold);">Mihika</em> in it.
+        </h2>
+        <p style="margin-top:24px;font-size:1rem;color:var(--muted);line-height:1.8;max-width:460px;margin-left:auto;margin-right:auto;font-weight:300;">
+          Kind to her core. Lost in her books. Magical in the kitchen.
+          In love with Shankar Parab. There's truly no one quite like her.
+        </p>
+        <div style="margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="about.html" class="btn btn-gold">Learn More About Mihika</a>
+          <a href="shankar.html" class="btn btn-outline">💌 The Special Page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Mihika <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <span class="nav-munchkin" style="font-size:1.1rem;">Ms. Munchkin 🌸</span>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

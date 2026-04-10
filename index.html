@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mihika — Ms. Munchkin ✦</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <style>
+    .hero {
+      min-height:calc(100vh - var(--nav-h));
+      display:grid; grid-template-columns:1fr 1fr;
+      align-items:center; gap:60px;
+      padding:80px 40px 60px;
+      max-width:1180px; margin:0 auto; position:relative;
+    }
+    .hero-name-main {
+      font-family:'Cormorant Garamond',serif; font-weight:300;
+      font-size:clamp(4rem,9vw,8rem);
+      line-height:.95; letter-spacing:-.02em; color:var(--cream);
+    }
+    .hero-name-main .italic { font-style:italic; color:var(--gold); display:block; }
+    .hero-name-main .sub {
+      display:block; font-family:'DM Sans',sans-serif;
+      font-size:.38em; font-style:normal; font-weight:300;
+      letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin-top:14px;
+    }
+    .hero-photo-frame {
+      width:420px; height:560px;
+      border-radius:200px 200px 120px 120px;
+      overflow:hidden;
+      border:1px solid var(--gold-dim);
+      box-shadow:0 40px 100px rgba(0,0,0,.7);
+      position:relative;
+    }
+    .hero-photo-frame img,
+    .hero-photo-frame .photo-placeholder { width:100%; height:100%; border-radius:inherit; }
+    .hero-photo-frame::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 55%,rgba(12,10,15,.5) 100%);
+      pointer-events:none;
+    }
+    .hero-badge {
+      position:absolute; bottom:-20px; left:-20px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:20px; padding:18px 24px;
+      display:flex; align-items:center; gap:14px;
+      box-shadow:0 16px 40px rgba(0,0,0,.5); z-index:3;
+    }
+    .hero-badge-icon { font-size:1.8rem; }
+    .hero-badge-text strong { display:block; color:var(--cream); font-size:.92rem; }
+    .hero-badge-text span   { color:var(--muted); font-size:.75rem; }
+    .hero-corner {
+      position:absolute; top:-16px; right:-16px;
+      background:var(--card); border:1px solid var(--gold-dim);
+      border-radius:12px; padding:10px 16px;
+      font-size:.75rem; color:var(--gold);
+      letter-spacing:.1em; text-transform:uppercase; font-weight:600;
+    }
+    .scroll-hint {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);
+    }
+    .scroll-line { width:1px; height:48px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+
+    /* Featured 3-col grid */
+    .feat-grid { display:grid; grid-template-columns:1.2fr 1fr; grid-template-rows:300px 300px; gap:16px; }
+    .feat-tall { grid-row:span 2; }
+    .feat-sm-stack { display:flex; flex-direction:column; gap:16px; }
+    .feat-sm { flex:1; }
+
+    /* About teaser */
+    .about-teaser { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; padding:60px 20px; }
+      .hero-photo-frame { width:300px; height:400px; margin:0 auto; }
+      .feat-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .feat-tall { grid-row:span 1; }
+      .about-teaser { grid-template-columns:1fr; gap:40px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">M<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/reading.html">Reading</a></li>
+      <li><a href="pages/cooking.html">Cooking</a></li>
+      <li><a href="pages/shankar.html">💌 Shankar</a></li>
+      <li><a href="pages/connect.html">Connect</a></li>
+    </ul>
+    <span class="nav-munchkin">Ms. Munchkin</span>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- HERO -->
+    <div style="position:relative;">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker eyebrow">Portfolio · 2025</div>
+          <h1 class="hero-name-main glow-title">
+            <span>Mihika</span>
+            <span class="italic">Garani</span>
+            <span class="sub">Bibliophile · Home Chef · Ms. Munchkin</span>
+          </h1>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;" class="hero-tagline">
+            <span class="tag tag-blue">📚 Bibliophile</span>
+            <span class="tag tag-red">🍳 Home Chef</span>
+            <span class="tag tag-yellow">🌸 January 10th</span>
+            <span class="tag tag-green">💌 Ms. Munchkin</span>
+          </div>
+          <p class="body-text hero-tagline" style="margin-top:28px;">
+            A girl who lives between the pages of books, creates magic in the kitchen,
+            and carries the most genuine heart you'll ever come across.
+          </p>
+          <div class="divider hero-tagline"></div>
+          <div class="hero-actions" style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="pages/about.html" class="btn btn-gold">Explore Portfolio</a>
+            <a href="pages/shankar.html" class="btn btn-outline">💌 A Special Page</a>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <div style="position:relative;">
+            <div class="hero-photo-frame hero-photo">
+              <!-- SWAP: replace photo-placeholder with <img src="../images/your-photo.jpg"/> -->
+              <div class="photo-placeholder">
+                <span class="ph-icon">📸</span>
+                <span class="ph-text">Add photo here</span>
+              </div>
+            </div>
+            <div class="hero-badge">
+              <span class="hero-badge-icon">🎂</span>
+              <span class="hero-badge-text">
+                <strong>January 10th</strong>
+                <span>Born to be adored ✨</span>
+              </span>
+            </div>
+            <div class="hero-corner">Kind &amp; Wonderful</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rotating badge -->
+      <div style="position:absolute;bottom:80px;right:60px;opacity:0;animation:fadeIn 1s ease 1.5s forwards;">
+        <div class="rotating-badge" style="width:110px;height:110px;">
+          <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+            <defs><path id="ct" d="M55,55 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text font-family="DM Sans,sans-serif" font-size="9.5" fill="#C9A84C" font-weight="600" letter-spacing="3">
+              <textPath href="#ct">✦ MIHIKA GARANI ✦ MS MUNCHKIN ✦ JAN 10 ✦</textPath>
+            </text>
+          </svg>
+          <div class="badge-center">🌸</div>
+        </div>
+      </div>
+
+      <div class="scroll-hint hero-scroll">
+        <div class="scroll-line"></div><span>Scroll</span>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span>Reading</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cooking</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Mihika Garani</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>January 10th</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Ms. Munchkin</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Shankar Parab</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kind · Sweet · Real</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Bibliophile</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Reading</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cooking</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Mihika Garani</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>January 10th</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Ms. Munchkin</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Shankar Parab</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Kind · Sweet · Real</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Bibliophile</span>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div class="eyebrow">Featured</div>
+            <h2 class="section-title">A glimpse of <em>her world</em></h2>
+          </div>
+          <a href="pages/about.html" class="btn btn-outline" style="font-size:.78rem;">Get to know her →</a>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card feat-tall reveal delay-1" style="border-radius:var(--radius-lg);">
+            <div class="photo-placeholder" style="height:100%;border-radius:var(--radius-lg);">
+              <span class="ph-icon">📸</span><span class="ph-text">Main Photo</span>
+            </div>
+            <div class="feat-overlay"><span class="feat-label">Mihika, simply herself</span></div>
+          </div>
+          <div class="feat-sm-stack">
+            <div class="feat-card feat-sm reveal delay-2" style="border-radius:var(--radius);">
+              <div class="photo-placeholder" style="height:100%;border-radius:var(--radius);">
+                <span class="ph-icon">📚</span><span class="ph-text">Reading Moment</span>
+              </div>
+              <div class="feat-overlay"><span class="feat-label">Lost in a story</span></div>
+            </div>
+            <div class="feat-card feat-sm reveal delay-3" style="border-radius:var(--radius);">
+              <div class="photo-placeholder" style="height:100%;border-radius:var(--radius);">
+                <span class="ph-icon">🍳</span><span class="ph-text">Cooking Moment</span>
+              </div>
+              <div class="feat-overlay"><span class="feat-label">Magic in the kitchen</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT TEASER -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="shimmer-bar" style="margin-bottom:80px;"></div>
+        <div class="about-teaser">
+          <div class="reveal">
+            <div class="eyebrow">About</div>
+            <h2 class="section-title">Sweet soul,<br/><em>big heart</em></h2>
+            <div class="divider"></div>
+            <p class="body-text">Mihika is one of those rare people who makes the world feel warmer just by being in it. Between her books, her recipes, and a very particular set of feelings for one Shankar Parab — she lives fully.</p>
+            <p class="body-text" style="margin-top:16px;">Kind, genuine, and endlessly creative — she's exactly who she appears to be, and that's the rarest thing of all.</p>
+            <div style="margin-top:32px;"><a href="pages/about.html" class="btn btn-gold">Read More</a></div>
+          </div>
+          <div class="reveal delay-2">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;">
+                <div class="stat-num" data-count="2">0</div>
+                <div style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;">Passions</div>
+              </div>
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;">
+                <div class="stat-num" data-count="1">0</div>
+                <div style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;">Special Someone</div>
+              </div>
+              <div style="background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:32px 24px;text-align:center;grid-column:span 2;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--gold);">"January 10 — the world got lucky"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px;">
+          <div class="eyebrow">Her World</div>
+          <h2 class="section-title">Three things that make<br/><em>Mihika, Mihika</em></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+          <a href="pages/reading.html">
+            <div class="interest-card blue-glow reveal delay-1">
+              <span class="interest-icon">📚</span>
+              <h3>Reading</h3>
+              <p>She collects worlds the way others collect things — one book at a time, each one leaving its mark.</p>
+              <span class="tag tag-blue" style="margin-top:auto;">Explore →</span>
+            </div>
+          </a>
+          <a href="pages/cooking.html">
+            <div class="interest-card red-glow reveal delay-2">
+              <span class="interest-icon">🍳</span>
+              <h3>Cooking</h3>
+              <p>She puts her whole self into every recipe. The kitchen is where she speaks most clearly.</p>
+              <span class="tag tag-red" style="margin-top:auto;">Explore →</span>
+            </div>
+          </a>
+          <a href="pages/shankar.html">
+            <div class="interest-card yellow-glow reveal delay-3">
+              <span class="interest-icon">💌</span>
+              <h3>Shankar</h3>
+              <p>Some people change everything just by existing. He's that person for her.</p>
+              <span class="tag tag-yellow" style="margin-top:auto;">A special page →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-name">Mihika <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <span class="nav-munchkin" style="font-size:1.1rem;">Ms. Munchkin 🌸</span>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

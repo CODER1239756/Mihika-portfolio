@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cooking — Mihika Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .recipe-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px; }
+    .recipe-card { background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:transform .4s,box-shadow .4s,border-color .4s; }
+    .recipe-card:hover { transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:var(--gold-dim); }
+    .recipe-top { height:180px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative; }
+    .recipe-body { padding:24px; }
+    .recipe-name { font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream);margin-bottom:6px; }
+    .recipe-desc { font-size:.84rem;color:var(--muted);line-height:1.65;font-weight:300; }
+    .recipe-meta { display:flex;gap:10px;flex-wrap:wrap;margin-top:16px; }
+    .recipe-meta span { font-size:.68rem;padding:4px 12px;border-radius:50px;border:1px solid var(--border);color:var(--muted);letter-spacing:.06em; }
+
+    .cook-split { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin:80px 0; }
+    .cook-img-frame { height:520px;border-radius:40px 200px 40px 200px;overflow:hidden;border:1px solid var(--border);box-shadow:0 28px 64px rgba(0,0,0,.5); }
+    .cook-img-frame img,.cook-img-frame .photo-placeholder { width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit; }
+    .ingr-item { display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:.88rem;color:var(--muted);transition:border-color .25s,color .25s; }
+    .ingr-item:hover { border-color:var(--gold-dim);color:var(--cream); }
+    .ingr-icon { font-size:1.3rem;width:28px;text-align:center; }
+    @media(max-width:768px){ .recipe-grid{grid-template-columns:1fr;} .cook-split{grid-template-columns:1fr;gap:40px;} }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+  <nav>
+    <a href="../index.html" class="nav-logo">M<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reading.html">Reading</a></li>
+      <li><a href="cooking.html" class="active">Cooking</a></li>
+      <li><a href="shankar.html">💌 Shankar</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <span class="nav-munchkin">Ms. Munchkin</span>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <div style="padding:80px 0 0;">
+        <div class="eyebrow reveal">Cooking</div>
+        <h1 class="display-title reveal delay-1">In the kitchen,<br/>she speaks in <em>flavours</em>.</h1>
+        <div class="divider reveal delay-2"></div>
+        <p class="body-text reveal delay-2">Mihika cooks the way she loves — thoughtfully, patiently, with her whole heart in it. Every dish she makes carries a little piece of who she is.</p>
+      </div>
+
+      <div class="recipe-grid">
+        <div class="recipe-card reveal delay-1">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#1A0E00,#2E1A00);">🍛</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Dal Tadka with Ghee</div>
+            <div class="recipe-desc">The ultimate comfort food. She makes this when someone needs a hug but she can't be there in person.</div>
+            <div class="recipe-meta"><span class="tag tag-red" style="font-size:.68rem;padding:3px 10px;">⏱ 35 mins</span><span>Soul Food</span></div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-2">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#0A1408,#152410);">🎂</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Cardamom Cake</div>
+            <div class="recipe-desc">Soft, fragrant, warmly spiced. She started making this for birthdays. People request it by name now.</div>
+            <div class="recipe-meta"><span class="tag tag-green" style="font-size:.68rem;padding:3px 10px;">⏱ 65 mins</span><span>Signature</span></div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-3">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#14001A,#240030);">🍵</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Rose Chai</div>
+            <div class="recipe-desc">Her own invention — masala chai with dried rose petals and saffron. It tastes exactly like it sounds.</div>
+            <div class="recipe-meta"><span class="tag tag-blue" style="font-size:.68rem;padding:3px 10px;">⏱ 12 mins</span><span>Original</span></div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-1">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#100808,#201010);">🥘</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Paneer Butter Masala</div>
+            <div class="recipe-desc">Rich, creamy, deeply satisfying. She's perfected the gravy. People always ask for seconds.</div>
+            <div class="recipe-meta"><span class="tag tag-yellow" style="font-size:.68rem;padding:3px 10px;">⏱ 45 mins</span><span>Crowd Fav</span></div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-2">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#081410,#102018);">🥗</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Sprouts Chaat</div>
+            <div class="recipe-desc">Crispy, tangy, absolutely addictive. Her version has a secret squeeze of pomegranate nobody can identify.</div>
+            <div class="recipe-meta"><span class="tag tag-green" style="font-size:.68rem;padding:3px 10px;">⏱ 15 mins</span><span>Fresh</span></div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-3">
+          <div class="recipe-top" style="background:linear-gradient(145deg,#140A00,#281400);">🍪</div>
+          <div class="recipe-body">
+            <div class="recipe-name">Nankhatai Cookies</div>
+            <div class="recipe-desc">Crumbly, buttery, irresistible. She bakes these for people she really likes. Consider yourself lucky if you get one.</div>
+            <div class="recipe-meta"><span class="tag tag-red" style="font-size:.68rem;padding:3px 10px;">⏱ 30 mins</span><span>Gift-worthy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cook-split">
+        <div class="cook-img-frame reveal">
+          <!-- SWAP: <img src="../images/cooking-photo.jpg"/> -->
+          <div class="photo-placeholder">
+            <span class="ph-icon">🍳</span><span class="ph-text">Cooking photo</span>
+          </div>
+        </div>
+        <div class="reveal delay-2">
+          <div class="eyebrow">Her Kitchen</div>
+          <h2 class="section-title">Ingredients she<br/><em>always has</em></h2>
+          <div class="divider"></div>
+          <p class="body-text">Every great cook has the ingredients they reach for without thinking. These are Mihika's.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:28px;">
+            <div class="ingr-item"><span class="ingr-icon">🧄</span>Garlic — always, without question</div>
+            <div class="ingr-item"><span class="ingr-icon">🌿</span>Fresh coriander, mint, curry leaves</div>
+            <div class="ingr-item"><span class="ingr-icon">🌶️</span>Green chillies (she likes it warm)</div>
+            <div class="ingr-item"><span class="ingr-icon">🫚</span>Ghee — absolutely non-negotiable</div>
+            <div class="ingr-item"><span class="ingr-icon">🌹</span>Rose water for the sweet things</div>
+            <div class="ingr-item"><span class="ingr-icon">🧡</span>Kasuri methi for that finish</div>
+            <div class="ingr-item"><span class="ingr-icon">💛</span>Love — her most generous ingredient</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="padding-bottom:80px;">
+        <div class="quote-block">
+          <p class="quote-text">"Food is her love language. When she cooks for you, she's saying something words can't quite manage."</p>
+          <p class="quote-attr">— Written for Mihika's kitchen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Mihika <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <span class="nav-munchkin" style="font-size:1.1rem;">Ms. Munchkin 🌸</span>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

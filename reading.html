@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reading — Mihika Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .bookshelf { display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px; }
+    .book-card { background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:transform .4s,box-shadow .4s,border-color .4s; }
+    .book-card:hover { transform:translateY(-8px) rotate(.4deg);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:var(--gold-dim); }
+    .book-spine { height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden; }
+    .book-body { padding:24px; }
+    .book-title { font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream);margin-bottom:5px; }
+    .book-author { font-size:.75rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px; }
+    .book-note { font-size:.84rem;color:var(--muted);line-height:1.65;font-weight:300;font-style:italic; }
+    .book-stars { color:var(--gold);font-size:.88rem;margin-top:10px; }
+
+    .read-split { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin:80px 0; }
+    .read-img-frame { height:500px;border-radius:200px 40px 200px 40px;overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.5); }
+    .read-img-frame img,.read-img-frame .photo-placeholder { width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit; }
+
+    .genre-pill { display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--card);border:1px solid var(--border);border-radius:14px;transition:border-color .3s,transform .3s; }
+    .genre-pill:hover { border-color:var(--gold-dim);transform:translateX(5px); }
+    .genre-icon { font-size:1.6rem; }
+    .genre-name { font-size:.9rem;font-weight:600;color:var(--cream); }
+    .genre-sub { font-size:.76rem;color:var(--muted);margin-top:2px; }
+
+    @media(max-width:768px){ .bookshelf{grid-template-columns:1fr;} .read-split{grid-template-columns:1fr;gap:40px;} }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+  <nav>
+    <a href="../index.html" class="nav-logo">M<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reading.html" class="active">Reading</a></li>
+      <li><a href="cooking.html">Cooking</a></li>
+      <li><a href="shankar.html">💌 Shankar</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <span class="nav-munchkin">Ms. Munchkin</span>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <div style="padding:80px 0 0;">
+        <div class="eyebrow reveal">Reading</div>
+        <h1 class="display-title reveal delay-1">She doesn't escape into books —<br/>she <em>lives</em> in them.</h1>
+        <div class="divider reveal delay-2"></div>
+        <p class="body-text reveal delay-2">For Mihika, reading isn't a hobby. It's a way of collecting worlds, feeling things that haven't happened yet, and understanding people she's never met. Every book leaves its mark on her.</p>
+      </div>
+
+      <div class="bookshelf">
+        <div class="book-card reveal delay-1">
+          <div class="book-spine" style="background:linear-gradient(145deg,#1A0A14,#3D1525);">📖</div>
+          <div class="book-body">
+            <div class="book-title">Pride and Prejudice</div>
+            <div class="book-author">Jane Austen</div>
+            <div class="book-note">"She understands Elizabeth Bennet on a cellular level. Witty, proud, and hiding a heart of gold."</div>
+            <div class="book-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="book-card reveal delay-2">
+          <div class="book-spine" style="background:linear-gradient(145deg,#0A1428,#1A2A50);">⭐</div>
+          <div class="book-body">
+            <div class="book-title">The Alchemist</div>
+            <div class="book-author">Paulo Coelho</div>
+            <div class="book-note">"She loves the idea that the universe conspires to help you. She believes it, actually."</div>
+            <div class="book-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="book-card reveal delay-3">
+          <div class="book-spine" style="background:linear-gradient(145deg,#0A1A12,#142D20);">🌊</div>
+          <div class="book-body">
+            <div class="book-title">The Midnight Library</div>
+            <div class="book-author">Matt Haig</div>
+            <div class="book-note">"A book about second chances and unlived lives. She cried. She'd deny it."</div>
+            <div class="book-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="book-card reveal delay-1">
+          <div class="book-spine" style="background:linear-gradient(145deg,#1A1200,#352500);">🌿</div>
+          <div class="book-body">
+            <div class="book-title">Little Women</div>
+            <div class="book-author">Louisa May Alcott</div>
+            <div class="book-note">"She's a Jo — creative, warm, stubborn. She's completely fine with that."</div>
+            <div class="book-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="book-card reveal delay-2">
+          <div class="book-spine" style="background:linear-gradient(145deg,#160A00,#2E1500);">🕯️</div>
+          <div class="book-body">
+            <div class="book-title">Rebecca</div>
+            <div class="book-author">Daphne du Maurier</div>
+            <div class="book-note">"Dark, moody, atmospheric. She dreamt she went to Manderley. She was unbothered."</div>
+            <div class="book-stars">★★★★☆</div>
+          </div>
+        </div>
+        <div class="book-card reveal delay-3">
+          <div class="book-spine" style="background:linear-gradient(145deg,#1A0A16,#341528);">💌</div>
+          <div class="book-body">
+            <div class="book-title">Every Love Story Ever</div>
+            <div class="book-author">Her Heart, Basically</div>
+            <div class="book-note">"She reads every romance with the same hope. It usually works out. In books, anyway."</div>
+            <div class="book-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="read-split">
+        <div class="read-img-frame reveal">
+          <!-- SWAP: <img src="../images/reading-photo.jpg"/> -->
+          <div class="photo-placeholder">
+            <span class="ph-icon">📚</span><span class="ph-text">Reading photo</span>
+          </div>
+        </div>
+        <div class="reveal delay-2">
+          <div class="eyebrow">Her Reading Life</div>
+          <h2 class="section-title">What she <em>loves most</em></h2>
+          <div class="divider"></div>
+          <p class="body-text">She reads the way some people breathe — naturally, constantly, and with her whole self in it.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:28px;">
+            <div class="genre-pill"><span class="genre-icon">🌹</span><div><div class="genre-name" style="color:var(--red);">Romance</div><div class="genre-sub">Her absolute weakness</div></div></div>
+            <div class="genre-pill"><span class="genre-icon">🔮</span><div><div class="genre-name" style="color:var(--blue);">Fantasy</div><div class="genre-sub">Where anything is possible</div></div></div>
+            <div class="genre-pill"><span class="genre-icon">🕯️</span><div><div class="genre-name" style="color:var(--yellow);">Mystery</div><div class="genre-sub">Always guesses the ending</div></div></div>
+            <div class="genre-pill"><span class="genre-icon">💭</span><div><div class="genre-name" style="color:var(--green);">Literary Fiction</div><div class="genre-sub">The ones that stay with you</div></div></div>
+            <div class="genre-pill"><span class="genre-icon">☕</span><div><div class="genre-name" style="color:var(--gold);">Cosy Reads</div><div class="genre-sub">Best with tea and a blanket</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="padding-bottom:80px;">
+        <div class="quote-block">
+          <p class="quote-text">"A reader lives a thousand lives before she dies. Mihika is well on her way."</p>
+          <p class="quote-attr">— Inspired by G.R.R. Martin, dedicated to Mihika</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Mihika <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <span class="nav-munchkin" style="font-size:1.1rem;">Ms. Munchkin 🌸</span>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>
